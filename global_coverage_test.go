@@ -7,6 +7,7 @@ import (
 
 	"github.com/baidubce/bce-sdk-go/services/bos"
 	bos_storage "github.com/storage-lock/go-bos-storage"
+	"github.com/storage-lock/go-storage"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -52,7 +53,7 @@ func TestGetBOSLockFactoryByClient(t *testing.T) {
 
 func TestGetBOSLockFactoryByClient_StorageError(t *testing.T) {
 	old := newBOSStorage
-	newBOSStorage = func(ctx context.Context, options *bos_storage.BOSStorageOptions) (*bos_storage.BOSStorage, error) {
+	newBOSStorage = func(ctx context.Context, options *bos_storage.BOSStorageOptions) (storage.Storage, error) {
 		return nil, errors.New("boom")
 	}
 	defer func() { newBOSStorage = old }()
